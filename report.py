@@ -1,4 +1,4 @@
-import base64, json, shutil, subprocess, sys, time
+import base64, io, json, shutil, subprocess, sys, time
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
@@ -164,7 +164,7 @@ def video(paths, dest):
         raise RuntimeError("ffmpeg failed")
 
 
-def render(root, rows, greedy=False):
+def render(root, rows, greedy=False, *, videos=True):
     ref = np.asarray(Image.open(root / "target.png"))
     for k in ("params", "bytes"):
         r = best(rows, k)
@@ -179,8 +179,9 @@ def render(root, rows, greedy=False):
     out.mkdir(exist_ok=True)
     width = cfg["widths"][0]
     mask = np.zeros(width, "f")
-    for stale in out.glob("[0-9][0-9][0-9].png"):
-        stale.unlink()
+    if videos:
+        for stale in out.glob("[0-9][0-9][0-9].png"):
+            stale.unlink()
     paths, frames, order = [], [], []
     for i in range(width + 1):
         if i:
@@ -199,30 +200,22 @@ def render(root, rows, greedy=False):
         a = paint(mask)
         if i == 0 and not (a == a[0, 0]).all():
             raise ValueError("nonuniform start")
-        path = out / f"{i:03}.png"
-        Image.fromarray(a).save(path)
-        paths.append(path)
-        frames.append(
-            [
-                round(scores(ref, a)["psnr"], 2),
-                base64.b64encode(path.read_bytes()).decode(),
-            ]
-        )
+        png = io.BytesIO()
+        Image.fromarray(a).save(png, format="PNG")
+        if videos:
+            path = out / f"{i:03}.png"
+            path.write_bytes(png.getvalue())
+            paths.append(path)
+        frames.append([
+            round(scores(ref, a)["psnr"], 2),
+            base64.b64encode(png.getvalue()).decode(),
+        ])
     if not np.array_equal(a, np.asarray(image(root, best(rows, "params")))):
         raise ValueError("endpoint mismatch")
+    write_report(root, out, rows, frames, order)
+    if not videos:
+        return
     save(out / "order.json", order)
-    (out / "index.html").write_text(
-        """<!DOCTYPE html><meta charset=utf-8><title>Tiny Paintings</title>
-<style>body{background:#171816;color:#efece4;font:16px system-ui;text-align:center;margin:4vh}img{height:72vh;max-width:95%;object-fit:contain}input{width:55%;accent-color:#ffa765}button{padding:8px 18px}p{font-variant-numeric:tabular-nums}</style>
-<img id="art" alt="Neuron reveal" title="Click to toggle controls"><div id="controls"><p></p><button>Play</button> <input aria-label="Active neurons" type=range min=0 value=0></div>
-<script>const frames="""
-        + json.dumps(frames)
-        + """,r=document.querySelector('input'),b=document.querySelector('button'),n=frames.length-1;
-r.max=n;let timer;function show(i){r.value=i;art.src='data:image/png;base64,'+frames[i][1];document.querySelector('p').textContent=i+' / '+n+' neurons   ·   '+frames[i][0]+' dB'}
-function stop(){clearInterval(timer);timer=null;b.textContent='Play'}
-b.onclick=()=>{if(timer)return stop();if(+r.value===n)show(0);b.textContent='Pause';timer=setInterval(()=>{show(+r.value+1);if(+r.value===n)stop()},8000/n)};
-r.oninput=()=>{stop();show(+r.value)};art.onclick=()=>controls.hidden=!controls.hidden;show(0)</script>"""
-    )
     video(paths, out / "reveal.mp4")
     if not greedy:
         video(
@@ -233,3 +226,36 @@ r.oninput=()=>{stop();show(+r.value)};art.onclick=()=>controls.hidden=!controls.
             ],
             root / "evolution.mp4",
         )
+
+
+def write_report(root, out, rows, frames, order):
+    initial, final, compact = rows[0], best(rows, "params"), best(rows, "bytes")
+
+    def summary(row):
+        seed = next(s for s in row["seeds"] if s["seed"] == row["seed"])
+        return {
+            **{k: row[k] for k in ("id", "config", "params", "bytes", "status")},
+            "sample": seed,
+            "passes": sum(qualifies(s, initial["floors"]) for s in row["seeds"]),
+        }
+
+    def png(path):
+        return base64.b64encode(path.read_bytes()).decode()
+
+    data = dict(
+        benchmark=read(root / "benchmark.json"),
+        trials=len(rows) - 1,
+        seconds=sum(r["elapsed"] for r in rows),
+        fits=sum(len(r.get("seeds", [])) for r in rows),
+        floors=initial["floors"],
+        initial=summary(initial),
+        final=summary(final),
+        compact=summary(compact),
+        target=png(root / "target.png"),
+        reference=png(directory(root, initial) / f"{initial['seed']}.png"),
+        frames=frames,
+        order=order,
+    )
+    template = Path(__file__).with_name("report.html").read_text(encoding="utf-8")
+    payload = json.dumps(data, separators=(",", ":")).replace("<", r"\u003c")
+    (out / "index.html").write_text(template.replace("__DATA__", payload), encoding="utf-8")

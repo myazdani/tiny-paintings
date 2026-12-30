@@ -6,6 +6,8 @@ Codex proposes a network, PyTorch fits it, and an independent NumPy process reco
 
 ## Eight-hour Crossing run
 
+[Open the interactive report](https://myazdani.github.io/tiny-paintings/results/crossing-8h/reveal/) to compare the target and reconstructions, step through the first layer and inspect both architectures.
+
 The [saved run](results/crossing-8h) includes the reference and 48 completed challengers. [Trial 45](results/crossing-8h/0045/result.json) met both quality thresholds with **456 parameters**, down from 3,363. [Trial 23](results/crossing-8h/0023/result.json) set the **1,795-byte** confirmed record. Its smallest passing [package](results/crossing-8h/best-bytes.tp) is 1,782 bytes.
 
 ![Parameter records over eight hours](results/crossing-8h/progress.png)
@@ -38,12 +40,12 @@ open runs/main/reveal/index.html
 caffeinate -i bash run.sh resume --minutes 480
 ```
 
-Charts refresh after each completed proposal. Videos and the standalone scrubber are built at exit or on Ctrl-C after the baseline. Click the artwork to hide controls. An interrupted seed is rerun from scratch. Completed seeds and saved proposals survive. Resume adds the requested time. A lock prevents competing writers. If the agent or trainer fails three times consecutively, inspect the numbered directories for codex.log, answer.txt, train.log and result.json before resuming.
+Charts refresh after each completed proposal. Videos and the standalone HTML report are built at exit or on Ctrl-C after the baseline. The report opens with the completed painting. Choose **Start at 0**, then use **Next**, **Previous** or the slider to change one first-layer neuron at a time. An interrupted seed is rerun from scratch. Completed seeds and saved proposals survive. Resume adds the requested time. A lock prevents competing writers. If the agent or trainer fails three times consecutively, inspect the numbered directories for codex.log, answer.txt, train.log and result.json before resuming.
 
 | Command | Purpose |
 | --- | --- |
 | `bash run.sh pilot` | Quick 96 px CPU or MPS pipeline test with fixed controls, no Codex calls, separate runs/pilot |
-| `bash run.sh report` | Rebuild the main charts and leaderboard from the saved results |
+| `bash run.sh report` | Rebuild the charts, leaderboard and interactive report from saved results without encoding videos |
 | `bash run.sh render` | Recheck both winning packages and export the native reveal and record evolution |
 | `bash run.sh render --greedy` | Export a second cut that picks the next neuron by full-image MSE, with quadratic cost in width |
 | `.venv/bin/python -m unittest -v` | Test byte decoding, gating, confirmation, deadlines, cached seeds and the CLI contract with a stub |
@@ -67,7 +69,8 @@ This is a real one-second-per-seed CPU smoke test with two fixed controls. It te
 
 - **progress.png**, **bytes.png**, **quality.png** and **contact.png** show the two record histories, all seed scores, the target, records and a near miss. Red crosses indicate errors.
 - **leaderboard.json**, **best-params.tp** and **best-bytes.tp** contain the leaders and independently decodable packages.
-- **reveal/index.html**, **reveal/reveal.mp4** and **reveal/*.png** start with a uniform image and activate one first-layer channel per step. The final PNG must exactly equal the scored reconstruction. The MP4 is a viewing copy.
+- **reveal/index.html** embeds the images, architecture diagrams, parameter and byte savings, quality scores and manual neuron controls. The kept model is the parameter winner. The byte leader is reported separately.
+- **reveal/reveal.mp4** and **reveal/*.png** start with a uniform image and activate one first-layer channel per step. The final PNG must exactly equal the scored reconstruction. The MP4 is a viewing copy.
 - **evolution.mp4** shows parameter records in chronological order. **greedy/** holds the optional second reveal.
 
 Decode a saved package to an RGB NumPy array with `.venv/bin/python decoder.py runs/main/best-params.tp output.npy`.

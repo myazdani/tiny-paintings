@@ -91,8 +91,7 @@ def main():
         if not rows:
             raise SystemExit("No baseline yet")
         plots(root, rows)
-        if a.action == "render":
-            render(root, rows, a.greedy)
+        render(root, rows, a.greedy, videos=a.action == "render")
         return
     if not pilot:
         if not shutil.which("codex"):

@@ -16,6 +16,7 @@ from research import (
 )
 from train import train
 from decoder import unpack
+from report import rows_at, write_report
 
 
 class Tests(unittest.TestCase):
@@ -63,6 +64,22 @@ class Tests(unittest.TestCase):
         )
         self.assertEqual(winner["records"], ["params", "bytes"])
         self.assertEqual(winner["bytes"], 60)
+
+    def test_interactive_report(self):
+        root = Path(__file__).parent / "results" / "crossing-8h"
+        rows = rows_at(root)
+        with patch("report.read", return_value={"title": "</script>"}):
+            write_report(root, self.d, rows, [[12, "example"]], [])
+        html = (self.d / "index.html").read_text()
+        data = json.loads(html.split('type="application/json">')[1].split("</script>")[0])
+        self.assertEqual(data["benchmark"]["title"], "</script>")
+        self.assertEqual(data["initial"]["params"], 3363)
+        self.assertEqual(data["final"]["config"]["widths"], [11, 12, 9])
+        self.assertEqual(data["final"]["passes"], 2)
+        self.assertEqual(data["final"]["bytes"], 2098)
+        self.assertEqual(data["final"]["sample"]["bytes"], 2094)
+        self.assertEqual(data["compact"]["id"], 23)
+        self.assertNotIn("setInterval", html)
 
     def test_cli_protocol(self):
         script = self.d / "codex"

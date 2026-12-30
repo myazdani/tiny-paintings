@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny Paintings · Experiment report</title>
+<style>
+:root{--paper:#f8f6ee;--ink:#20221f;--blue:#154991;--rule:#cccac0;--muted:#62635d}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif;margin:auto;width:min(90%,1120px);padding-bottom:64px}
+header,nav,.row,.tabs{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:21px 0;border-bottom:2px solid}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.6px;font-size:20px}
+nav{gap:24px;font-size:14px}
+a{color:inherit;text-underline-offset:5px}
+h1,h2,h3{font:normal 48px/1.05 Georgia,serif;letter-spacing:-.04em;margin:16px 0}
+h1{font-size:clamp(58px,7.6vw,104px);overflow-wrap:anywhere;margin:12px 0 18px}
+h3{font-size:34px}
+p{margin:10px 0 20px}
+small,.label{font:12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.label{color:var(--blue);font-weight:bold}
+section{border-bottom:1px solid;padding:48px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.hero{align-items:center}
+#summary{font:23px/1.42 Georgia,serif;max-width:40ch}
+#summary strong{color:var(--blue)}
+.controls{margin-top:36px;padding-top:18px;border-top:1px solid var(--rule)}
+#step{font-variant-numeric:tabular-nums;font-weight:650}
+#quality{font:14px monospace}
+input{display:block;width:100%;margin:14px 0;accent-color:var(--blue);cursor:pointer;height:28px}
+button{background:transparent;border:1px solid var(--rule);color:inherit;padding:10px 14px;border-radius:5px;font:600 14px system-ui;cursor:pointer}
+button:hover:enabled{border-color:var(--blue);color:var(--blue)}
+button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--blue);color:white;border-color:var(--blue)}
+button:focus-visible,input:focus-visible{outline:3px solid #c35822;outline-offset:3px}
+.actions,.tabs{display:flex;gap:7px}
+.actions button,.tabs button{flex:1}
+.hint,article p,figcaption{font-size:15px;color:var(--muted)}
+figure{margin:0;min-width:0}
+#art{display:block;object-fit:contain;width:100%;height:clamp(340px,54vh,530px);background:#eae7dd}
+.tabs{margin-top:12px}
+figcaption{margin-top:8px;text-align:center}
+.models{margin:34px 0}
+article{min-width:0;border-top:1px solid var(--rule);padding-top:18px}
+article svg{display:block;width:100%;margin:20px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#143f7c;color:white;padding:24px}
+.stats b{display:block;font:34px Georgia,serif}
+.stats small{color:#d2dff4}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+td,th{padding:10px 0;border-bottom:1px solid var(--rule);text-align:right}
+th:first-child,td:first-child{text-align:left}
+#method p{max-width:68ch}
+@media(max-width:820px){
+.grid{grid-template-columns:1fr;gap:26px}
+.hero{grid-template-areas:"intro" "picture" "controls"}
+.copy{display:contents}.intro{grid-area:intro}.controls{grid-area:controls;margin-top:0}figure{grid-area:picture}
+#art{height:clamp(235px,40vh,460px)}
+section{padding:30px 0}h2{font-size:39px}#summary{font-size:20px;margin-bottom:0}
+button{padding:10px 6px;font-size:13px}.stats{grid-template-columns:1fr}
+.brand{font-size:16px}nav{gap:12px;font-size:12px}table{font-size:13px}
+}
+</style>
+<header>
+<div class="brand"><svg width="31" height="32" viewBox="0 0 32 32" aria-hidden="true">
+<circle cx="14" cy="12" r="11" fill="#efae31"/><path d="M8 0L19 32" stroke="#bf3925" stroke-width="8"/><path d="M0 28L32 11" stroke="#154991" stroke-width="9"/></svg>Tiny Paintings</div>
+<nav><a href="#architecture">Architecture</a><a href="#method">Method</a></nav>
+</header>
+<main>
+<section class="grid hero">
+<div class="copy">
+<div class="intro">
+<div class="label" id="run"></div>
+<h1 id="title"></h1>
+<p id="summary"></p>
+</div>
+<div class="controls">
+<div class="row" aria-live="polite"><span id="step"></span><span id="quality"></span></div>
+<input type="range" min="0" step="1" aria-label="Active first-layer neurons" id="range">
+<div class="actions"><button id="prev">← Previous</button><button id="reset">Start at 0</button><button id="next">Next →</button></div>
+<p class="hint" id="hint"></p>
+</div>
+</div>
+<figure>
+<img id="art" alt="Painting reconstruction">
+<div class="tabs" aria-label="Compare images" role="group">
+<button data-view="target">Target</button><button data-view="reference">Initial</button><button data-view="final">Final model</button>
+</div>
+<figcaption id="caption"></figcaption>
+</figure>
+</section>
+<section id="architecture">
+<div class="label">01 / Architecture</div>
+<h2>From coordinates to color</h2>
+<p>The network predicts a color for each pixel from its position. Each column shows a layer’s width. Every hidden neuron receives all outputs from the previous layer. The last three values give the pixel’s red, green and blue intensities.</p>
+<div class="grid models"><article id="initial"></article><article id="final"></article></div>
+<div class="stats" id="savings"></div>
+<p id="bytes"></p>
+<p class="hint" id="accounting"></p>
+</section>
+<section id="method">
+<div class="label">02 / Method &amp; results</div>
+<h2>How the models were tested</h2>
+<div class="grid">
+<div><p id="search"></p><p>Three initial fits set two quality thresholds. PSNR measures pixel fidelity and SSIM measures structural similarity. We set their thresholds 0.25 dB and 0.005 below the respective medians.</p>
+<p>Each challenger gets one fit first. Promising models get two more. A record needs two seeds that each clear both thresholds on the same decoded image.</p></div>
+<div>
+<table><thead><tr><th>Reconstruction</th><th>PSNR (dB)</th><th>SSIM</th></tr></thead><tbody id="scores"></tbody></table>
+<p class="hint">Scores use the exported seed for each model. Higher is better for both measures. Reported time sums the recorded trials. The network fits one image and is evaluated on that same image.</p>
+<p id="evidence"></p>
+</div>
+</div>
+</section>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const el = id => document.getElementById(id);
+const data = JSON.parse(el("data").textContent);
+const {benchmark, initial, final, compact, frames, order, floors} = data;
+const fmt = n => n.toLocaleString("en-US");
+const percent = (a,b) => (100 * Math.abs(a-b)/a).toFixed(1) + "%";
+const n = order.length;
+document.title = benchmark.title + " · Tiny Paintings";
+el("title").textContent = benchmark.title;
+el("run").textContent = (benchmark.pilot ? "Pilot" : "Experiment") + " / " + data.trials + " challengers / " + data.fits + " fits / " + (data.seconds >= 3600 ? (data.seconds/3600).toFixed(1)+" h" : Math.round(data.seconds)+" s");
+el("summary").innerHTML = final.id === 0
+  ? "The initial network kept the parameter record with <strong>" + fmt(initial.params) + " parameters</strong>."
+  : "Trial " + final.id + " painted the same subject with <strong>" + fmt(final.params) + " parameters</strong>, down from " + fmt(initial.params) + ". It cleared both quality thresholds with <strong>" + percent(initial.params,final.params) + " fewer parameters</strong>.";
+if (final.id && final.params === initial.params) {
+  el("summary").textContent = "Trial " + final.id + " matched the initial " + fmt(initial.params) + " parameters in a smaller package.";
+}
+el("hint").textContent = "Step through the first hidden layer one neuron at a time. At zero, only a flat color remains. Each step can change the entire image.";
+const range = el("range");
+range.max = n;
+let step = n;
+function show(view) {
+  const active = view === "final";
+  const src = active ? frames[step][1] : data[view];
+  el("art").src = "data:image/png;base64," + src;
+  const caption = active ? "Trial " + final.id + " · " + step + " of " + n + " neurons active" + (step ? " · Added #" + (order[step-1]+1) : "")
+    : view === "target" ? "Original image" : "Trial 0 · Initial reconstruction";
+  el("art").alt = el("caption").textContent = caption;
+  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === view));
+  el("step").textContent = "Final model · " + step + " / " + n;
+  el("quality").textContent = frames[step][0].toFixed(2) + " dB";
+  range.value = step;
+  el("prev").disabled = el("reset").disabled = step === 0;
+  el("next").disabled = step === n;
+}
+function move(i) {
+  step = Math.max(0,Math.min(n,i));
+  show("final");
+}
+el("prev").onclick = () => move(step-1);
+el("next").onclick = () => move(step+1);
+el("reset").onclick = () => move(0);
+range.oninput = () => move(+range.value);
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => show(b.dataset.view));
+show("final");
+
+function architecture(id, model, name) {
+  const {bands,widths,bits,activation,omega} = model.config;
+  const act = {relu:"ReLU",abs:"Absolute value",tanh:"Tanh",softplus:"Softplus",sine:"Sine (ω = " + omega + ")"}[activation];
+  const sizes = [2+4*bands,...widths,3];
+  const labels = ["Input",...widths.map((_,i) => "H"+(i+1)),"RGB"];
+  const x = i => 32 + i * 416 / (sizes.length-1);
+  const y = (m,j) => 110 + (j-(m-1)/2)*Math.min(14,160/Math.max(1,m-1));
+  let links = "", nodes = "";
+  sizes.forEach((m,i) => {
+    const radius = Math.min(4.7,65/m);
+    nodes += '<text x="'+x(i)+'" y="15">'+labels[i]+'</text><text x="'+x(i)+'" y="218">'+m+'</text>';
+    for(let j=0;j<m;j++){
+      const color = i===sizes.length-1 ? ["#bd3921","#33835c","#154991"][j] : i===0 ? "#b64a1e" : "#154991";
+      nodes += '<circle cx="'+x(i)+'" cy="'+y(m,j)+'" r="'+radius+'" fill="'+color+'"/>';
+      if(i) {
+        const prev = sizes[i-1];
+        for(let k=0;k<prev;k++) links += "M"+x(i-1)+" "+y(prev,k)+"L"+x(i)+" "+y(m,j);
+      }
+    }
+  });
+  const desc = bands ? "The x and y coordinates plus " + bands + " Fourier bands give " + sizes[0] + " inputs." : "The two inputs are the pixel’s x and y coordinates.";
+  el(id).innerHTML = '<div class="label">'+name+' / Trial '+model.id+'</div><h3>'+fmt(model.params)+' parameters</h3>'+
+    '<svg role="img" aria-label="Layer widths: '+sizes.join(", ")+'" viewBox="0 0 480 228" text-anchor="middle" font-size="14" fill="#20221f"><path d="'+links+'" stroke="#154991" stroke-opacity=".16" stroke-width=".65" fill="none"/>'+nodes+'</svg>'+
+    '<b>'+widths.length+' hidden layers · '+act+' · '+bits+'-bit</b><p>'+desc+' Hidden widths are '+widths.join(" → ")+'. The exported package uses '+fmt(model.sample.bytes)+' bytes.</p>';
+}
+architecture("initial",initial,"Initial");
+architecture("final",final,"Kept · Parameter winner");
+function saving(key,label){
+  const a = initial[key], b = final[key];
+  return "<div><small>"+label+" · "+fmt(a)+" → "+fmt(b)+"</small><b>"+fmt(Math.abs(a-b))+(a>=b?" saved":" added")+" ("+percent(a,b)+")</b></div>";
+}
+el("savings").innerHTML = saving("params","Parameters") + saving("bytes","Package bytes");
+el("bytes").textContent = "The byte leaderboard ranks packages separately. Trial "+compact.id+" used "+fmt(compact.params)+" parameters and "+fmt(compact.bytes)+" bytes on the leaderboard, down "+percent(initial.bytes,compact.bytes)+" from the initial package. Its smallest passing export was "+fmt(compact.sample.bytes)+" bytes.";
+el("accounting").textContent = "Counts include weights, biases and any 8-bit scaling factors. Fixed Fourier features add no learned parameters. Package sizes include the decoder, configuration and stored values. The comparison uses the second-smallest passing package for each verified model.";
+el("search").textContent = (benchmark.pilot ? "This pilot tested fixed configurations." : "Codex proposed network shapes, activations, input features and training settings.")+" PyTorch fitted each seed for up to "+benchmark.seconds+" seconds on "+benchmark.device.toUpperCase()+". A separate NumPy process reconstructed the painting from the compressed package.";
+for (const [label,s] of [["Minimum",floors],["Initial",initial.sample],["Kept",final.sample],["Byte leader",compact.sample]]) {
+  el("scores").insertRow().innerHTML = "<td>"+label+"</td><td>"+s.psnr.toFixed(3)+"</td><td>"+s.ssim.toFixed(5)+"</td>";
+}
+el("evidence").textContent = "Trial "+final.id+" passed on "+final.passes+" of 3 seeds. "+(initial.status==="reference-only" ? "The initial model had just one passing seed, so its size serves only as a reference." : "The initial model passed on "+initial.passes+" of 3 seeds.");
+</script>
+</html>
