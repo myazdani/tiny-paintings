@@ -1,0 +1,64 @@
+{
+  "parent": 7,
+  "label": "Fourteen wide",
+  "hypothesis": "Reducing each hidden layer to 14 units can lower both parameter count and package bytes while retaining enough frequency detail to exceed both floors in two seeds.",
+  "config": {
+    "widths": [
+      14,
+      14,
+      14,
+      14
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 8,
+  "params": 895,
+  "bytes": 2148,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 13584,
+      "training_seconds": 300.0068911180133,
+      "psnr": 27.976148638247167,
+      "ssim": 0.9467781398981217,
+      "seed": 0,
+      "bytes": 2142,
+      "sha256": "8b1244ba5823d3bfb30fd5837059363e8cb8c38b58b33182a12eb73582877de8"
+    },
+    {
+      "steps": 13631,
+      "training_seconds": 300.02540961801424,
+      "psnr": 25.119160609165707,
+      "ssim": 0.9120626352342466,
+      "seed": 1,
+      "bytes": 2148,
+      "sha256": "2402bb6492f93a12b12479de20f9a5ada542444fa2734f5244aaaf4987b8d949"
+    },
+    {
+      "steps": 13663,
+      "training_seconds": 300.01886457699584,
+      "psnr": 28.123275853043374,
+      "ssim": 0.9475507875482031,
+      "seed": 2,
+      "bytes": 2148,
+      "sha256": "615ae5ddcf42a240d1a76aa5299ebf5b7116e1dea361ea5e5ead6f70f89e27da"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "verified",
+  "records": [
+    "params",
+    "bytes"
+  ],
+  "elapsed": 916.1835704199912
+}

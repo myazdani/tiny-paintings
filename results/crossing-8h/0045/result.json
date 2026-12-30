@@ -1,0 +1,62 @@
+{
+  "parent": 41,
+  "label": "Faster slim middle",
+  "hypothesis": "A modest learning rate increase without decay can improve the near-miss second seed's SSIM while preserving the first seed's quality at 456 parameters.",
+  "config": {
+    "widths": [
+      11,
+      12,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.0025,
+    "batch": 8192,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 45,
+  "params": 456,
+  "bytes": 2098,
+  "seed": 1,
+  "seeds": [
+    {
+      "steps": 16020,
+      "training_seconds": 300.0190525389917,
+      "psnr": 24.5696740755252,
+      "ssim": 0.8836665649266452,
+      "seed": 0,
+      "bytes": 2098,
+      "sha256": "e40d3d2c456758ffde5f86ad6ace1d6216a007afdd5cb69f945600867f66e368"
+    },
+    {
+      "steps": 16068,
+      "training_seconds": 300.0127434640017,
+      "psnr": 24.668861477642523,
+      "ssim": 0.8836963711438762,
+      "seed": 1,
+      "bytes": 2094,
+      "sha256": "c4a99d4bded6628887cf433bba5a2ae6bbecf331a33fa4617a1bb45002683422"
+    },
+    {
+      "steps": 16026,
+      "training_seconds": 300.0081446940021,
+      "psnr": 22.57089457827528,
+      "ssim": 0.8470327541965202,
+      "seed": 2,
+      "bytes": 2091,
+      "sha256": "97233669d46ab25377927e0e7eaaefb9fdd8ca3a542cd6f016d8ec7f6731a1a8"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "verified",
+  "records": [
+    "params"
+  ],
+  "elapsed": 921.9050920610025
+}

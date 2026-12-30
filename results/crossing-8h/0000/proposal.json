@@ -1,0 +1,21 @@
+{
+  "config": {
+    "widths": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "activation": "relu",
+    "omega": 1,
+    "bands": 0,
+    "bits": 32,
+    "lr": 0.001,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "label": "Baseline",
+  "parent": 0,
+  "hypothesis": "Reference or pilot control"
+}

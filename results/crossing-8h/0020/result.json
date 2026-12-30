@@ -1,0 +1,62 @@
+{
+  "parent": 13,
+  "label": "Half precision output",
+  "hypothesis": "Half precision may recover the small PSNR deficit while preserving SSIM and reducing parameter count below trial 11.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      11
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 20,
+  "params": 567,
+  "bytes": 2315,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 16086,
+      "training_seconds": 300.01699378801277,
+      "psnr": 25.536727515745493,
+      "ssim": 0.8971750215160625,
+      "seed": 0,
+      "bytes": 2310,
+      "sha256": "e686c35fd871d4275fea9841c9c5afff38fdcf8be0bef7e676f36b323a998ff4"
+    },
+    {
+      "steps": 16172,
+      "training_seconds": 300.01109525200445,
+      "psnr": 22.087177833565114,
+      "ssim": 0.8010424882193683,
+      "seed": 1,
+      "bytes": 2307,
+      "sha256": "a48c28ff7b7f4a223032a695a59f5af49bb930e0e8ee7f1bfbc3aac27fcd1c1c"
+    },
+    {
+      "steps": 16172,
+      "training_seconds": 300.00706458097557,
+      "psnr": 27.135651968365462,
+      "ssim": 0.9180810020988576,
+      "seed": 2,
+      "bytes": 2315,
+      "sha256": "6d53e8656dd0a93a52bbfdee1ccc38459dcc0eb975e78f12977c9308facc0c15"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "verified",
+  "records": [
+    "params"
+  ],
+  "elapsed": 922.5819406130177
+}

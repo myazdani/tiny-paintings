@@ -1,0 +1,42 @@
+{
+  "parent": 45,
+  "label": "Faster compact taper",
+  "hypothesis": "The higher learning rate that rescued the slim middle can preserve both quality floors with one fewer output unit.",
+  "config": {
+    "widths": [
+      11,
+      12,
+      8
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.0025,
+    "batch": 8192,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 46,
+  "params": 440,
+  "bytes": 2068,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 15949,
+      "training_seconds": 300.02054881400545,
+      "psnr": 23.632035757524704,
+      "ssim": 0.8469348227785648,
+      "seed": 0,
+      "bytes": 2068,
+      "sha256": "5078e443cc73e645335b7c695f43ffc091a6ca2f1e30cdb9c10a124dc5e9f12e"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "quality",
+  "records": [],
+  "elapsed": 314.00362316702376
+}

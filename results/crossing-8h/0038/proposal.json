@@ -1,0 +1,20 @@
+{
+  "parent": 33,
+  "label": "Compact eight wide output",
+  "hypothesis": "Keeping the 13-unit middle layer while narrowing the output to eight may preserve enough structural detail to beat both floors with fewer parameters.",
+  "config": {
+    "widths": [
+      11,
+      13,
+      8
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

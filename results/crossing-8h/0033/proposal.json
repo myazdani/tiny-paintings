@@ -1,0 +1,20 @@
+{
+  "parent": 26,
+  "label": "Narrower first layer",
+  "hypothesis": "Reducing the first layer to eleven units while retaining half precision and the wider middle layer can lower parameter count while preserving both quality floors in two seeds.",
+  "config": {
+    "widths": [
+      11,
+      13,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

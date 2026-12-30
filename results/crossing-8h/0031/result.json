@@ -1,0 +1,42 @@
+{
+  "parent": 22,
+  "label": "Huber quantized taper",
+  "hypothesis": "Huber loss may recover the small PSNR deficit while preserving the nine-wide output's SSIM margin and reducing package bytes.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "huber",
+    "decay": false
+  },
+  "id": 31,
+  "params": 541,
+  "bytes": 1764,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 16457,
+      "training_seconds": 300.0109197270067,
+      "psnr": 22.762937383187985,
+      "ssim": 0.8779110095930974,
+      "seed": 0,
+      "bytes": 1764,
+      "sha256": "4296b04617b6d017b4ba4e87f4de5a211878cf1df51abb8f552bbc16255dc726"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "quality",
+  "records": [],
+  "elapsed": 311.3493906009826
+}

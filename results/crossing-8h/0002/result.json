@@ -1,0 +1,43 @@
+{
+  "parent": 1,
+  "label": "Balanced half precision",
+  "hypothesis": "Redistributing width evenly and doubling the learning rate may improve seed 0 convergence while float16 cuts storage.",
+  "config": {
+    "widths": [
+      29,
+      29,
+      29,
+      29
+    ],
+    "activation": "relu",
+    "omega": 1,
+    "bands": 0,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 2,
+  "params": 2787,
+  "bytes": 6542,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 2975,
+      "training_seconds": 301.16915816799155,
+      "psnr": 20.429491501314168,
+      "ssim": 0.8075398955403214,
+      "seed": 0,
+      "bytes": 6542,
+      "sha256": "ae2317705a1831f935570bbc320f01f9970a4f75c0d487dc218c4e5f4d94dc0d"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "quality",
+  "records": [],
+  "elapsed": 311.941586964007
+}

@@ -1,0 +1,20 @@
+{
+  "parent": 41,
+  "label": "Gentle learning rate decay",
+  "hypothesis": "Annealing the learning rate at the original starting value may recover the small seed 1 SSIM shortfall while preserving seed 0 quality at 456 parameters.",
+  "config": {
+    "widths": [
+      11,
+      12,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 8192,
+    "loss": "mse",
+    "decay": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": 16,
+  "label": "Half precision bottleneck",
+  "hypothesis": "Float16 storage may recover the small PSNR shortfall while preserving the bottleneck's SSIM margin and reducing the parameter record.",
+  "config": {
+    "widths": [
+      13,
+      11,
+      13
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

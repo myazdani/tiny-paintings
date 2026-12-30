@@ -1,0 +1,10 @@
+{
+  "title": "Crossing",
+  "side": 512,
+  "pilot": false,
+  "device": "mps",
+  "seconds": 300,
+  "sha256": "edb0a2a9605622706f009896b01cf70aa8bb8d36cbb5e44c3e925fb26ca3182b",
+  "code": "c853d8e07da19d1848dc5c608e67f96472dfa1bd14883c53b85b79b3ac50e392",
+  "torch": "2.2.2"
+}

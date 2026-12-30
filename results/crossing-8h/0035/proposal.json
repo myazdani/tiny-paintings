@@ -1,0 +1,20 @@
+{
+  "parent": 33,
+  "label": "Compact quantized input",
+  "hypothesis": "The stronger seed 0 and seed 2 margins of the eleven-wide input may absorb 8-bit quantization error while reducing package bytes below trial 23.",
+  "config": {
+    "widths": [
+      11,
+      13,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": 37,
+  "label": "Large batch slim middle",
+  "hypothesis": "Doubling the batch may recover the small SSIM deficit while retaining 456 parameters, as larger batches improved confirmation performance in trial 39.",
+  "config": {
+    "widths": [
+      11,
+      12,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 8192,
+    "loss": "mse",
+    "decay": false
+  }
+}

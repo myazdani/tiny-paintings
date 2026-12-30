@@ -1,0 +1,20 @@
+{
+  "parent": 13,
+  "label": "Smaller batches",
+  "hypothesis": "Reducing the batch size can improve optimization enough to recover the small PSNR shortfall while retaining SSIM and both size savings.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      11
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 1024,
+    "loss": "mse",
+    "decay": false
+  }
+}

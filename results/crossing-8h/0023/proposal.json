@@ -1,0 +1,20 @@
+{
+  "parent": 21,
+  "label": "Quantized ten wide output",
+  "hypothesis": "The ten-unit output layer cleared both floors across all three seeds in half precision, leaving enough margin for 8-bit quantization to reduce package bytes.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      10
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

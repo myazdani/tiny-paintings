@@ -1,0 +1,20 @@
+{
+  "parent": 23,
+  "label": "Narrow quantized input",
+  "hypothesis": "Reducing the first layer to twelve units while retaining ten output units can reduce package bytes and preserve enough reconstruction accuracy to pass both floors.",
+  "config": {
+    "widths": [
+      12,
+      13,
+      10
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

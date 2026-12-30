@@ -1,0 +1,20 @@
+{
+  "parent": 11,
+  "label": "Three layers twelve wide",
+  "hypothesis": "Reducing each layer to twelve units while retaining three frequency bands may preserve both quality floors in two seeds with fewer parameters and package bytes.",
+  "config": {
+    "widths": [
+      12,
+      12,
+      12
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": 38,
+  "label": "Larger batch taper",
+  "hypothesis": "Doubling the batch size may reduce gradient noise enough to recover the second seed's 0.06 dB PSNR shortfall while preserving SSIM at 460 parameters.",
+  "config": {
+    "widths": [
+      11,
+      13,
+      8
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 8192,
+    "loss": "mse",
+    "decay": false
+  }
+}

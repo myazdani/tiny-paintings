@@ -1,0 +1,20 @@
+{
+  "parent": 16,
+  "label": "Gentler bottleneck",
+  "hypothesis": "Restoring one middle unit may recover the missing 0.192 dB while retaining the SSIM margin and reducing both size measures relative to trial 11.",
+  "config": {
+    "widths": [
+      13,
+      12,
+      13
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

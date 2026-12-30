@@ -1,0 +1,20 @@
+{
+  "parent": 20,
+  "label": "Tapered half precision",
+  "hypothesis": "Keeping the first two layers at 13 units while trimming the final layer to 10 can preserve the two passing seeds and reduce parameter count.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      10
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

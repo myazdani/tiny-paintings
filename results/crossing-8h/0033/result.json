@@ -1,0 +1,62 @@
+{
+  "parent": 26,
+  "label": "Narrower first layer",
+  "hypothesis": "Reducing the first layer to eleven units while retaining half precision and the wider middle layer can lower parameter count while preserving both quality floors in two seeds.",
+  "config": {
+    "widths": [
+      11,
+      13,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 33,
+  "params": 477,
+  "bytes": 2135,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 16316,
+      "training_seconds": 300.0128551469825,
+      "psnr": 26.096052835257414,
+      "ssim": 0.8985417945729647,
+      "seed": 0,
+      "bytes": 2132,
+      "sha256": "e5a82af7d6ce3974dd5ed577c3eb1d036d28f365ce1384e7a17f87bab2557449"
+    },
+    {
+      "steps": 16331,
+      "training_seconds": 300.0163058270118,
+      "psnr": 24.541880239420237,
+      "ssim": 0.8695627949491702,
+      "seed": 1,
+      "bytes": 2132,
+      "sha256": "30901b23f06426323cf4dbdbf0c1f90b5224f8bc6d454fba94a30ff20b9fba42"
+    },
+    {
+      "steps": 16339,
+      "training_seconds": 300.0109769520059,
+      "psnr": 25.2564012773524,
+      "ssim": 0.8985447761541527,
+      "seed": 2,
+      "bytes": 2135,
+      "sha256": "544e25453162699656ff14044251341847cf47bb80a07cea7072e22e95e46b79"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "verified",
+  "records": [
+    "params"
+  ],
+  "elapsed": 919.2367783820082
+}

@@ -1,0 +1,20 @@
+{
+  "parent": 13,
+  "label": "Half precision output",
+  "hypothesis": "Half precision may recover the small PSNR deficit while preserving SSIM and reducing parameter count below trial 11.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      11
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

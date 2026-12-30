@@ -1,0 +1,20 @@
+{
+  "parent": 26,
+  "label": "Quantized narrow input",
+  "hypothesis": "Keeping the nine-unit output and narrower input may preserve enough PSNR and SSIM after quantization to beat the package size record.",
+  "config": {
+    "widths": [
+      12,
+      13,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

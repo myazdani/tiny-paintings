@@ -1,0 +1,20 @@
+{
+  "parent": 13,
+  "label": "Annealed narrow output",
+  "hypothesis": "Annealing the learning rate can recover the small PSNR deficit while preserving SSIM and both size savings.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      11
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.003,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": true
+  }
+}

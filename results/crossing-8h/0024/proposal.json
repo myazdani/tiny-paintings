@@ -1,0 +1,20 @@
+{
+  "parent": 22,
+  "label": "Nine wide half precision",
+  "hypothesis": "Half precision can recover the PSNR lost to quantization while preserving the nine-unit output layer's SSIM and reducing the parameter record.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

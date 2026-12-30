@@ -1,0 +1,20 @@
+{
+  "parent": 22,
+  "label": "Large batch quantized nine",
+  "hypothesis": "Doubling the batch size may recover the missing 0.54 dB of PSNR while preserving SSIM and reducing package bytes below trial 23.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 8192,
+    "loss": "mse",
+    "decay": false
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "parent": 24,
+  "label": "Narrow first layer",
+  "hypothesis": "Removing one input-layer unit while retaining nine output units may preserve the SSIM margin lost with an eight-unit output and reduce parameter count.",
+  "config": {
+    "widths": [
+      12,
+      13,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 26,
+  "params": 505,
+  "bytes": 2190,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 16069,
+      "training_seconds": 300.0207588270132,
+      "psnr": 25.34101447521138,
+      "ssim": 0.8818453820720568,
+      "seed": 0,
+      "bytes": 2186,
+      "sha256": "a44489788d29a072222e1594caacac956e441ab695f1f6a6f3adff71bcb06507"
+    },
+    {
+      "steps": 16419,
+      "training_seconds": 300.0192671819823,
+      "psnr": 25.1022680719127,
+      "ssim": 0.8887748600498271,
+      "seed": 1,
+      "bytes": 2190,
+      "sha256": "dcd760930706496b9ccaac8484fe232001f4a4b99240ac5c1ce9e8b90554f6f6"
+    },
+    {
+      "steps": 16395,
+      "training_seconds": 300.0181535189913,
+      "psnr": 24.564902259625843,
+      "ssim": 0.8650720607245187,
+      "seed": 2,
+      "bytes": 2184,
+      "sha256": "46c940a8f939790dc3d92b8daec206a7728329f9bb2e9b36ff3c9e4bafc800f5"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "verified",
+  "records": [
+    "params"
+  ],
+  "elapsed": 918.5822102079983
+}

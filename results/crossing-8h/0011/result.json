@@ -1,0 +1,63 @@
+{
+  "parent": 10,
+  "label": "Three layers wide",
+  "hypothesis": "Removing one hidden layer while retaining width 13 and three frequency bands can preserve both quality margins while reducing parameters and package overhead.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      13
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 11,
+  "params": 609,
+  "bytes": 1843,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 16203,
+      "training_seconds": 300.00665030197706,
+      "psnr": 25.38239377026478,
+      "ssim": 0.9070619011104594,
+      "seed": 0,
+      "bytes": 1842,
+      "sha256": "4e9db354cf1dc8c83ccec1a06b78f6b67af422e5e2f694a8c7c8b67dc6ac9bba"
+    },
+    {
+      "steps": 16454,
+      "training_seconds": 300.0210381220095,
+      "psnr": 24.78915994907938,
+      "ssim": 0.8871359516851002,
+      "seed": 1,
+      "bytes": 1843,
+      "sha256": "f31a932ac14bf1b6157e74b13ac7ed1c723162db2cb1b58f42ab6de106342fde"
+    },
+    {
+      "steps": 16190,
+      "training_seconds": 300.02037307599676,
+      "psnr": 24.088637805888368,
+      "ssim": 0.8790518187273664,
+      "seed": 2,
+      "bytes": 1846,
+      "sha256": "8f7a782c56cf27a5ac1aba818156086fcd7b820da0e5cc908acaa8f38739c97f"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "verified",
+  "records": [
+    "params",
+    "bytes"
+  ],
+  "elapsed": 915.9622785669926
+}

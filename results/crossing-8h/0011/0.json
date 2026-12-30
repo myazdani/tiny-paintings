@@ -1,0 +1,9 @@
+{
+  "steps": 16203,
+  "training_seconds": 300.00665030197706,
+  "psnr": 25.38239377026478,
+  "ssim": 0.9070619011104594,
+  "seed": 0,
+  "bytes": 1842,
+  "sha256": "4e9db354cf1dc8c83ccec1a06b78f6b67af422e5e2f694a8c7c8b67dc6ac9bba"
+}

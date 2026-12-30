@@ -1,0 +1,20 @@
+{
+  "parent": 35,
+  "label": "Compact sine network",
+  "hypothesis": "Sine activations can recover the PSNR lost to 8-bit quantization while preserving edge detail and the smaller package.",
+  "config": {
+    "widths": [
+      11,
+      13,
+      9
+    ],
+    "activation": "sine",
+    "omega": 5,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

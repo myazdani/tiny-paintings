@@ -1,0 +1,64 @@
+{
+  "parent": 4,
+  "label": "Narrow frequency network",
+  "hypothesis": "Three frequency bands provide enough detail to reduce all hidden widths to 26 while retaining both quality floors across seeds.",
+  "config": {
+    "widths": [
+      26,
+      26,
+      26,
+      26
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 5,
+  "params": 2577,
+  "bytes": 6096,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 3822,
+      "training_seconds": 300.7214398930082,
+      "psnr": 29.74238862266651,
+      "ssim": 0.9444760145249953,
+      "seed": 0,
+      "bytes": 6092,
+      "sha256": "fb7624919346c413a930dcda151f838ed4358904655b3f4b882b05f11419488b"
+    },
+    {
+      "steps": 3773,
+      "training_seconds": 300.73765757499496,
+      "psnr": 29.865307043942956,
+      "ssim": 0.9551198452327837,
+      "seed": 1,
+      "bytes": 6096,
+      "sha256": "53277ce6da92f8a3024a0b668a9360d2aadde8a529fa4800befba3add9d9aaa2"
+    },
+    {
+      "steps": 3800,
+      "training_seconds": 300.2145102719951,
+      "psnr": 29.460555257281854,
+      "ssim": 0.9402127609687273,
+      "seed": 2,
+      "bytes": 6112,
+      "sha256": "f827fdb6b92dc4174da4009cad256d137936a309e246d29022f72e205aa0d0e6"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "verified",
+  "records": [
+    "params",
+    "bytes"
+  ],
+  "elapsed": 917.8859131530044
+}

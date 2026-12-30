@@ -1,0 +1,20 @@
+{
+  "parent": 21,
+  "label": "Quantized taper",
+  "hypothesis": "Trial 21's quality margin may support removing one output hidden unit and quantizing to 8 bits while beating both size records.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

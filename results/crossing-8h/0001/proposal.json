@@ -1,0 +1,21 @@
+{
+  "parent": 0,
+  "label": "Narrow middle",
+  "hypothesis": "Reducing both middle layers to 28 units can lower parameter count while retaining enough capacity to exceed both quality floors in two seeds.",
+  "config": {
+    "widths": [
+      32,
+      28,
+      28,
+      32
+    ],
+    "activation": "relu",
+    "omega": 1,
+    "bands": 0,
+    "bits": 32,
+    "lr": 0.001,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

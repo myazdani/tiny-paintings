@@ -1,0 +1,60 @@
+{
+  "parent": 24,
+  "label": "Eight wide output",
+  "hypothesis": "Reducing the final hidden layer to eight units can lower parameter count while retaining enough of trial 24's quality margin to pass both floors in two seeds.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      8
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 25,
+  "params": 516,
+  "bytes": 2213,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 15536,
+      "training_seconds": 300.02236833097413,
+      "psnr": 24.696567969990394,
+      "ssim": 0.8890282106984045,
+      "seed": 0,
+      "bytes": 2213,
+      "sha256": "ab3e70916776780438a8002d0c4d5e3a7a7e38566ea3bd649a3807643318006a"
+    },
+    {
+      "steps": 16460,
+      "training_seconds": 300.01975912900525,
+      "psnr": 25.005063975950094,
+      "ssim": 0.8705082228725831,
+      "seed": 1,
+      "bytes": 2208,
+      "sha256": "1945c1a1ab4429c1acda2f397092fd39833ac1dad07db05cd7d8a92e527a243d"
+    },
+    {
+      "steps": 16486,
+      "training_seconds": 300.01071957699605,
+      "psnr": 24.3175202828804,
+      "ssim": 0.8652270810875943,
+      "seed": 2,
+      "bytes": 2219,
+      "sha256": "1d3865c00cfc6ea708bae21885eaec1b4153e876b01f8fd072cb23b26f99de11"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "quality",
+  "records": [],
+  "elapsed": 919.0142101179808
+}

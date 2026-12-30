@@ -1,0 +1,21 @@
+{
+  "parent": 2,
+  "label": "Absolute activation",
+  "hypothesis": "Absolute activations can reuse both sides of each neuron to capture finer spatial detail at the same reduced parameter count and storage precision.",
+  "config": {
+    "widths": [
+      29,
+      29,
+      29,
+      29
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 0,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

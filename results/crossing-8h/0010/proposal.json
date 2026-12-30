@@ -1,0 +1,21 @@
+{
+  "parent": 8,
+  "label": "Thirteen wide",
+  "hypothesis": "Thirteen units per layer may recover the small quality deficit at width twelve while reducing both parameters and package bytes relative to width fourteen.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

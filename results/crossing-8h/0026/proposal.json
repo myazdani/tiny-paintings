@@ -1,0 +1,20 @@
+{
+  "parent": 24,
+  "label": "Narrow first layer",
+  "hypothesis": "Removing one input-layer unit while retaining nine output units may preserve the SSIM margin lost with an eight-unit output and reduce parameter count.",
+  "config": {
+    "widths": [
+      12,
+      13,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

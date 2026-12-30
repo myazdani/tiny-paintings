@@ -1,0 +1,60 @@
+{
+  "parent": 22,
+  "label": "Large batch quantized nine",
+  "hypothesis": "Doubling the batch size may recover the missing 0.54 dB of PSNR while preserving SSIM and reducing package bytes below trial 23.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 8192,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 42,
+  "params": 541,
+  "bytes": 1759,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 15982,
+      "training_seconds": 300.0244749690173,
+      "psnr": 24.915035752662682,
+      "ssim": 0.8997510502613872,
+      "seed": 0,
+      "bytes": 1759,
+      "sha256": "d8b80763bee91af8b1bf363d962232053f060438c5c97d119da4bc837d5a9352"
+    },
+    {
+      "steps": 15947,
+      "training_seconds": 300.0158579200215,
+      "psnr": 23.76413165419651,
+      "ssim": 0.8897206978491186,
+      "seed": 1,
+      "bytes": 1769,
+      "sha256": "63f7b172c8fc85dd406ed43c9b1ced4efdd55c4a3c254ab4608bdd723a29e4b8"
+    },
+    {
+      "steps": 15986,
+      "training_seconds": 300.0154211560148,
+      "psnr": 21.449553114293508,
+      "ssim": 0.8667887179780175,
+      "seed": 2,
+      "bytes": 1775,
+      "sha256": "95d387abbbc63ba48250c71db4075f9a4b6f1197882de048bb39a7a13208c924"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "quality",
+  "records": [],
+  "elapsed": 922.3991727590037
+}

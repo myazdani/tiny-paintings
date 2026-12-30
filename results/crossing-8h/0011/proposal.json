@@ -1,0 +1,20 @@
+{
+  "parent": 10,
+  "label": "Three layers wide",
+  "hypothesis": "Removing one hidden layer while retaining width 13 and three frequency bands can preserve both quality margins while reducing parameters and package overhead.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      13
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

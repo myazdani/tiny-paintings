@@ -1,0 +1,20 @@
+{
+  "parent": 23,
+  "label": "Four bands with narrower layers",
+  "hypothesis": "A fourth frequency band can recover edge detail lost by narrowing the first two layers while reducing both parameter count and package bytes.",
+  "config": {
+    "widths": [
+      11,
+      11,
+      10
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 4,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

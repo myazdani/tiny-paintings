@@ -1,0 +1,42 @@
+{
+  "parent": 33,
+  "label": "Compact quantized input",
+  "hypothesis": "The stronger seed 0 and seed 2 margins of the eleven-wide input may absorb 8-bit quantization error while reducing package bytes below trial 23.",
+  "config": {
+    "widths": [
+      11,
+      13,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 35,
+  "params": 485,
+  "bytes": 1710,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 16039,
+      "training_seconds": 300.0186818210059,
+      "psnr": 23.469406325862465,
+      "ssim": 0.8801074471348095,
+      "seed": 0,
+      "bytes": 1710,
+      "sha256": "99df3cf7d530ca6feee0412520eaf871c5602373aa363af07d5842461c05a03c"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "quality",
+  "records": [],
+  "elapsed": 312.10587425599806
+}

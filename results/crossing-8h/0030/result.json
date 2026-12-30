@@ -1,0 +1,42 @@
+{
+  "parent": 23,
+  "label": "Four bands with narrower layers",
+  "hypothesis": "A fourth frequency band can recover edge detail lost by narrowing the first two layers while reducing both parameter count and package bytes.",
+  "config": {
+    "widths": [
+      11,
+      11,
+      10
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 4,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 30,
+  "params": 502,
+  "bytes": 1712,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 15487,
+      "training_seconds": 300.0123503000068,
+      "psnr": 22.769572804536587,
+      "ssim": 0.8461859214609061,
+      "seed": 0,
+      "bytes": 1712,
+      "sha256": "80d4e8ce5090eb9d11eced97799afa9219a537bfb0ba30b0369c2939dcf85802"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "quality",
+  "records": [],
+  "elapsed": 310.97296819699113
+}

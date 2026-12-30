@@ -1,0 +1,64 @@
+{
+  "parent": 6,
+  "label": "Sixteen wide quantized",
+  "hypothesis": "Three frequency bands and absolute activations can retain enough detail at width 16 to clear both floors after 8-bit quantization.",
+  "config": {
+    "widths": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 7,
+  "params": 1117,
+  "bytes": 2367,
+  "seed": 1,
+  "seeds": [
+    {
+      "steps": 13500,
+      "training_seconds": 300.00691106100567,
+      "psnr": 25.67141872497416,
+      "ssim": 0.9237778499060484,
+      "seed": 0,
+      "bytes": 2367,
+      "sha256": "73577e2a44cc1f380d3b1374b060717fb426b1ea14f14bcb25de7b6b6d38f7af"
+    },
+    {
+      "steps": 13458,
+      "training_seconds": 300.01054004300386,
+      "psnr": 26.761544850177295,
+      "ssim": 0.9267630420425822,
+      "seed": 1,
+      "bytes": 2366,
+      "sha256": "e79ac6ae68d63edd24d5682768123759cb6c809dcf1655113ddec42bd15c52a1"
+    },
+    {
+      "steps": 13440,
+      "training_seconds": 300.0239410350041,
+      "psnr": 26.363183014140187,
+      "ssim": 0.9133458461545181,
+      "seed": 2,
+      "bytes": 2371,
+      "sha256": "a3c1556993d810e4ac70220353c700c57294676ca43241705fe2616a1d924e76"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "verified",
+  "records": [
+    "params",
+    "bytes"
+  ],
+  "elapsed": 916.4149737279804
+}

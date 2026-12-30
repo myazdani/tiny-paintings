@@ -1,0 +1,21 @@
+{
+  "parent": 6,
+  "label": "Sixteen wide quantized",
+  "hypothesis": "Three frequency bands and absolute activations can retain enough detail at width 16 to clear both floors after 8-bit quantization.",
+  "config": {
+    "widths": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

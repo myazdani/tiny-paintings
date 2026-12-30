@@ -1,0 +1,20 @@
+{
+  "parent": 23,
+  "label": "Slim quantized middle",
+  "hypothesis": "Keeping the verified input and output widths while removing one middle unit can reduce package bytes and preserve both quality floors across two seeds.",
+  "config": {
+    "widths": [
+      13,
+      12,
+      10
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "parent": 8,
+  "label": "Twelve wide",
+  "hypothesis": "Reducing all four layers to twelve units will retain enough frequency detail to clear both floors in two seeds while reducing parameters and package bytes.",
+  "config": {
+    "widths": [
+      12,
+      12,
+      12,
+      12
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

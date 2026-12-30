@@ -1,0 +1,62 @@
+{
+  "parent": 20,
+  "label": "Tapered half precision",
+  "hypothesis": "Keeping the first two layers at 13 units while trimming the final layer to 10 can preserve the two passing seeds and reduce parameter count.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      10
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 21,
+  "params": 550,
+  "bytes": 2277,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 16210,
+      "training_seconds": 300.019238598994,
+      "psnr": 26.68141738297414,
+      "ssim": 0.9145648814682467,
+      "seed": 0,
+      "bytes": 2275,
+      "sha256": "b6212cc9b9a2548b08d150afcff3508dacb60aa52777cbc27e836b17277c57e1"
+    },
+    {
+      "steps": 15396,
+      "training_seconds": 300.0091199539893,
+      "psnr": 26.88816156225846,
+      "ssim": 0.9302795525806652,
+      "seed": 1,
+      "bytes": 2283,
+      "sha256": "75ea254ca639b46f0af09fa897b1e8aa75367590186381197f0d6e5e3f22e4f9"
+    },
+    {
+      "steps": 15919,
+      "training_seconds": 300.0104012390075,
+      "psnr": 26.26684415809631,
+      "ssim": 0.9007205690728229,
+      "seed": 2,
+      "bytes": 2277,
+      "sha256": "aeca572debfe3b7edc30525691c7330a2583db8835b13a64fb3a670bef03b5e4"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "verified",
+  "records": [
+    "params"
+  ],
+  "elapsed": 920.9313329640136
+}

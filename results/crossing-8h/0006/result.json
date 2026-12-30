@@ -1,0 +1,64 @@
+{
+  "parent": 5,
+  "label": "Twenty wide",
+  "hypothesis": "The quality margin across all three seeds suggests that three frequency bands can support a narrower network while preserving both quality floors.",
+  "config": {
+    "widths": [
+      20,
+      20,
+      20,
+      20
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 6,
+  "params": 1623,
+  "bytes": 4320,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 4440,
+      "training_seconds": 300.6049800690089,
+      "psnr": 28.96211625787151,
+      "ssim": 0.9310830208584856,
+      "seed": 0,
+      "bytes": 4311,
+      "sha256": "c347365495be5f5338114dd114f4555ecdeed5a0f1186a5ade580d7f5957d0fe"
+    },
+    {
+      "steps": 4466,
+      "training_seconds": 300.6377487949794,
+      "psnr": 28.896160849946,
+      "ssim": 0.941058233656601,
+      "seed": 1,
+      "bytes": 4333,
+      "sha256": "7a99c000275cf71661bf2c24ae7324861eda753dd3c5586dbef6fb7b2805790b"
+    },
+    {
+      "steps": 4461,
+      "training_seconds": 300.6365991460043,
+      "psnr": 29.88415069615018,
+      "ssim": 0.9527558354518507,
+      "seed": 2,
+      "bytes": 4320,
+      "sha256": "4e6588ac34c4b54f1f2b57ecd863bc0f8ac51ad17e147ab44309f189d3e3b510"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "verified",
+  "records": [
+    "params",
+    "bytes"
+  ],
+  "elapsed": 917.4653770110162
+}

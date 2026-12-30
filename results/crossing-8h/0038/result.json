@@ -1,0 +1,60 @@
+{
+  "parent": 33,
+  "label": "Compact eight wide output",
+  "hypothesis": "Keeping the 13-unit middle layer while narrowing the output to eight may preserve enough structural detail to beat both floors with fewer parameters.",
+  "config": {
+    "widths": [
+      11,
+      13,
+      8
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 38,
+  "params": 460,
+  "bytes": 2102,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 16346,
+      "training_seconds": 300.0175204350089,
+      "psnr": 25.451199572010484,
+      "ssim": 0.9059731124734357,
+      "seed": 0,
+      "bytes": 2102,
+      "sha256": "b5c7f60fcccb89f9dd2762c5bd8d1faeea30bd2d35373dc132880e4ebef17e46"
+    },
+    {
+      "steps": 16198,
+      "training_seconds": 300.01896500599105,
+      "psnr": 24.342652905010898,
+      "ssim": 0.8876796557227906,
+      "seed": 1,
+      "bytes": 2111,
+      "sha256": "a5eef9def3dc79960f58de292d32d35378dd66c4e3ae103776f20a32d174522f"
+    },
+    {
+      "steps": 16365,
+      "training_seconds": 300.02404255297733,
+      "psnr": 23.4966453038276,
+      "ssim": 0.8449635314748828,
+      "seed": 2,
+      "bytes": 2100,
+      "sha256": "f02f6eafe19695eb777724fd6417bae046a93ec1366d9ebf1664972a8f063b2a"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "quality",
+  "records": [],
+  "elapsed": 920.0853575350193
+}

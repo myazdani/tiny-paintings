@@ -1,0 +1,20 @@
+{
+  "parent": 33,
+  "label": "Slim half precision middle",
+  "hypothesis": "Reducing the middle layer by one unit while preserving the verified input and output widths can lower parameter count and retain both quality floors in two seeds.",
+  "config": {
+    "widths": [
+      11,
+      12,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

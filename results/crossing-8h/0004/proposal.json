@@ -1,0 +1,21 @@
+{
+  "parent": 3,
+  "label": "Three frequency bands",
+  "hypothesis": "Three dyadic frequency bands will help the absolute activation resolve fine edges and improve both quality metrics while retaining a smaller half-precision package than the baseline.",
+  "config": {
+    "widths": [
+      29,
+      29,
+      29,
+      29
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

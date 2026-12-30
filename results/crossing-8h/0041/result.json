@@ -1,0 +1,60 @@
+{
+  "parent": 37,
+  "label": "Large batch slim middle",
+  "hypothesis": "Doubling the batch may recover the small SSIM deficit while retaining 456 parameters, as larger batches improved confirmation performance in trial 39.",
+  "config": {
+    "widths": [
+      11,
+      12,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 8192,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 41,
+  "params": 456,
+  "bytes": 2093,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 15892,
+      "training_seconds": 300.02442173598683,
+      "psnr": 26.364527584675493,
+      "ssim": 0.9155128705851614,
+      "seed": 0,
+      "bytes": 2093,
+      "sha256": "6bc9d1424ebce460e795edbac2b693852809f49f961f8105d081b0edf7ac32d1"
+    },
+    {
+      "steps": 16051,
+      "training_seconds": 300.0089463040058,
+      "psnr": 24.68874664213694,
+      "ssim": 0.8777033893793149,
+      "seed": 1,
+      "bytes": 2094,
+      "sha256": "b82b5ddf505ce6b869eab29dd6d384a7f50a569c08af5a738fc7761be8d94406"
+    },
+    {
+      "steps": 15969,
+      "training_seconds": 300.0058371569903,
+      "psnr": 22.396000276905404,
+      "ssim": 0.8314967297378854,
+      "seed": 2,
+      "bytes": 2092,
+      "sha256": "d1fd2253b811ef1f0f465cb96e083aafe09ed36cfb82ad81ffdbad94ca62c71b"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "quality",
+  "records": [],
+  "elapsed": 922.0920555639896
+}

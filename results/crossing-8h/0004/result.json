@@ -1,0 +1,64 @@
+{
+  "parent": 3,
+  "label": "Three frequency bands",
+  "hypothesis": "Three dyadic frequency bands will help the absolute activation resolve fine edges and improve both quality metrics while retaining a smaller half-precision package than the baseline.",
+  "config": {
+    "widths": [
+      29,
+      29,
+      29,
+      29
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 4,
+  "params": 3135,
+  "bytes": 7130,
+  "seed": 1,
+  "seeds": [
+    {
+      "steps": 2972,
+      "training_seconds": 300.93980755098164,
+      "psnr": 27.319300234011088,
+      "ssim": 0.8942437946084542,
+      "seed": 0,
+      "bytes": 7151,
+      "sha256": "6464096b619a52038a37b484c568e57aaa453be39ed48238be6245e73bd5a2a3"
+    },
+    {
+      "steps": 2978,
+      "training_seconds": 300.90264755897806,
+      "psnr": 28.247811999530033,
+      "ssim": 0.9130765638867832,
+      "seed": 1,
+      "bytes": 7125,
+      "sha256": "f2cc28c238fdd4bab3b514ba7cef712cba7975d965048e190e4da74dd4031edf"
+    },
+    {
+      "steps": 2996,
+      "training_seconds": 300.90265390701825,
+      "psnr": 30.303426805555244,
+      "ssim": 0.9485746130520137,
+      "seed": 2,
+      "bytes": 7130,
+      "sha256": "ef25b4da9e21606cb163277a449ed87e0495d0740e876786c2fc540dffb8efc9"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "verified",
+  "records": [
+    "params",
+    "bytes"
+  ],
+  "elapsed": 921.1848652599729
+}

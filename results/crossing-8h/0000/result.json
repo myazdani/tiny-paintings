@@ -1,0 +1,64 @@
+{
+  "config": {
+    "widths": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "activation": "relu",
+    "omega": 1,
+    "bands": 0,
+    "bits": 32,
+    "lr": 0.001,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "label": "Baseline",
+  "parent": 0,
+  "hypothesis": "Reference or pilot control",
+  "id": 0,
+  "params": 3363,
+  "bytes": 13959,
+  "seed": 2,
+  "seeds": [
+    {
+      "steps": 8992,
+      "training_seconds": 300.0191559189989,
+      "psnr": 21.98385145631566,
+      "ssim": 0.8205469030239287,
+      "seed": 0,
+      "bytes": 13928,
+      "sha256": "bb2c23c39b156bac506ea271bd712bc6f275605fa3b239c6b41183e475c11601"
+    },
+    {
+      "steps": 10985,
+      "training_seconds": 300.0186769629945,
+      "psnr": 24.652644866026357,
+      "ssim": 0.8859025678273529,
+      "seed": 1,
+      "bytes": 13959,
+      "sha256": "28e70cd369e04b728c09b3b28ca4e459ee44ae75ae1bc4caad3a04e18958c52b"
+    },
+    {
+      "steps": 10495,
+      "training_seconds": 300.0092231690069,
+      "psnr": 25.6756184614334,
+      "ssim": 0.8919388547298345,
+      "seed": 2,
+      "bytes": 13924,
+      "sha256": "a9a4a3e3fe85d292f86f202fbfb00229dc159cde8a4b63e2ad1bbcb17631e51e"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "verified",
+  "records": [
+    "params",
+    "bytes"
+  ],
+  "elapsed": 914.2544649269839
+}

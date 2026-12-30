@@ -4,6 +4,14 @@ How few learned numbers does it take to paint an image from coordinates alone?
 
 Codex proposes a network, PyTorch fits it, and an independent NumPy process reconstructs the entire image from a compressed package. Two leaderboards reward fewer parameters and fewer bytes. The winner paints the image again, one neuron at a time.
 
+## Eight-hour Crossing run
+
+The [saved run](results/crossing-8h) includes the reference and 48 completed challengers. [Trial 45](results/crossing-8h/0045/result.json) met both quality thresholds with **456 parameters**, down from 3,363. [Trial 23](results/crossing-8h/0023/result.json) set the **1,795-byte** confirmed record. Its smallest passing [package](results/crossing-8h/best-bytes.tp) is 1,782 bytes.
+
+![Parameter records over eight hours](results/crossing-8h/progress.png)
+
+[Compare reconstructions](results/crossing-8h/contact.png) · [Watch the reveal](results/crossing-8h/reveal/reveal.mp4) · [View the leaderboard](results/crossing-8h/leaderboard.json)
+
 ## Overnight on macOS
 
 Use Python 3.12 and an authenticated Codex CLI (`codex login status`). From the cloned repository, plug in power and leave the lid open.

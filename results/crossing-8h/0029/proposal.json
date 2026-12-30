@@ -1,0 +1,19 @@
+{
+  "parent": 23,
+  "label": "Two wider layers",
+  "hypothesis": "Removing one hidden layer while widening the input layer may preserve frequency detail and reduce both parameter count and quantization error.",
+  "config": {
+    "widths": [
+      16,
+      12
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

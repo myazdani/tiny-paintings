@@ -1,0 +1,42 @@
+{
+  "parent": 11,
+  "label": "Two frequency bands",
+  "hypothesis": "Dropping the highest frequency band can reduce input weights and quantization error while retaining enough detail to exceed both floors.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      13
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 2,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 18,
+  "params": 557,
+  "bytes": 1782,
+  "seed": 0,
+  "seeds": [
+    {
+      "steps": 16148,
+      "training_seconds": 300.0208262040105,
+      "psnr": 23.63593705659831,
+      "ssim": 0.852355206499699,
+      "seed": 0,
+      "bytes": 1782,
+      "sha256": "ff247529f228fc6f8e1fd28750ada9f8e9842bf9ae1b714e510197937ab5c49e"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "quality",
+  "records": [],
+  "elapsed": 316.52080602099886
+}

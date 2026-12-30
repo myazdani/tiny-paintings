@@ -1,0 +1,20 @@
+{
+  "parent": 11,
+  "label": "Narrow middle layer",
+  "hypothesis": "Keeping both outer layers at width 13 while narrowing the middle to 11 may preserve RGB reconstruction and exceed both quality floors with fewer parameters and bytes.",
+  "config": {
+    "widths": [
+      13,
+      11,
+      13
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

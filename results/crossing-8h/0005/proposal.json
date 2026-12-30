@@ -1,0 +1,21 @@
+{
+  "parent": 4,
+  "label": "Narrow frequency network",
+  "hypothesis": "Three frequency bands provide enough detail to reduce all hidden widths to 26 while retaining both quality floors across seeds.",
+  "config": {
+    "widths": [
+      26,
+      26,
+      26,
+      26
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

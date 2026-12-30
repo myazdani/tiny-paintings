@@ -1,0 +1,21 @@
+{
+  "parent": 7,
+  "label": "Fourteen wide",
+  "hypothesis": "Reducing each hidden layer to 14 units can lower both parameter count and package bytes while retaining enough frequency detail to exceed both floors in two seeds.",
+  "config": {
+    "widths": [
+      14,
+      14,
+      14,
+      14
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": 39,
+  "label": "Large batch seven wide",
+  "hypothesis": "The larger batch that rescued the eight-wide output may preserve both quality floors with one fewer output-layer unit.",
+  "config": {
+    "widths": [
+      11,
+      13,
+      7
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 8192,
+    "loss": "mse",
+    "decay": false
+  }
+}

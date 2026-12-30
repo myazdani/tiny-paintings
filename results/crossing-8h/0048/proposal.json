@@ -1,0 +1,20 @@
+{
+  "parent": 42,
+  "label": "Slower quantized taper",
+  "hypothesis": "Reducing the learning rate may improve quantized PSNR across seeds while preserving the SSIM margin and smaller package of trial 42.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 8,
+    "lr": 0.0015,
+    "batch": 8192,
+    "loss": "mse",
+    "decay": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "parent": 5,
+  "label": "Twenty wide",
+  "hypothesis": "The quality margin across all three seeds suggests that three frequency bands can support a narrower network while preserving both quality floors.",
+  "config": {
+    "widths": [
+      20,
+      20,
+      20,
+      20
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}

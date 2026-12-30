@@ -1,0 +1,62 @@
+{
+  "parent": 38,
+  "label": "Larger batch taper",
+  "hypothesis": "Doubling the batch size may reduce gradient noise enough to recover the second seed's 0.06 dB PSNR shortfall while preserving SSIM at 460 parameters.",
+  "config": {
+    "widths": [
+      11,
+      13,
+      8
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 8192,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 39,
+  "params": 460,
+  "bytes": 2103,
+  "seed": 2,
+  "seeds": [
+    {
+      "steps": 15892,
+      "training_seconds": 300.02499323000666,
+      "psnr": 25.586485561351058,
+      "ssim": 0.8956148343532564,
+      "seed": 0,
+      "bytes": 2103,
+      "sha256": "98b66d55350bfc4851142633961185cd7c745653d15b10d4ee481f14c06f7fa0"
+    },
+    {
+      "steps": 15948,
+      "training_seconds": 300.00944307798636,
+      "psnr": 24.65415125934713,
+      "ssim": 0.8808990530065248,
+      "seed": 1,
+      "bytes": 2104,
+      "sha256": "8e612654e16b3bc1566ba752741ef7ae52ac0dbdc6e769620a2e5528788f0f1c"
+    },
+    {
+      "steps": 16005,
+      "training_seconds": 300.00928734699846,
+      "psnr": 25.702710140309684,
+      "ssim": 0.9016662914318362,
+      "seed": 2,
+      "bytes": 2095,
+      "sha256": "9b201417f023d558b8a63da5fc2cb99fd0a70f874a883da502bff933e35b42a2"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "verified",
+  "records": [
+    "params"
+  ],
+  "elapsed": 920.9951962409832
+}

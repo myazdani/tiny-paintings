@@ -1,0 +1,62 @@
+{
+  "parent": 22,
+  "label": "Nine wide half precision",
+  "hypothesis": "Half precision can recover the PSNR lost to quantization while preserving the nine-unit output layer's SSIM and reducing the parameter record.",
+  "config": {
+    "widths": [
+      13,
+      13,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  },
+  "id": 24,
+  "params": 533,
+  "bytes": 2238,
+  "seed": 1,
+  "seeds": [
+    {
+      "steps": 16417,
+      "training_seconds": 300.0163295409875,
+      "psnr": 25.933785499866975,
+      "ssim": 0.9015400287650529,
+      "seed": 0,
+      "bytes": 2238,
+      "sha256": "90646d820f3d3d8eaa0a17c2913f2a40839a1b37ef35efa51522c0f4eef9e665"
+    },
+    {
+      "steps": 16473,
+      "training_seconds": 300.0209440590115,
+      "psnr": 24.774227577891615,
+      "ssim": 0.8952793163881568,
+      "seed": 1,
+      "bytes": 2233,
+      "sha256": "5f94bb29862231dbf5ac9f147073efb82d0735b0d877e41dcdf5f96b3b02f941"
+    },
+    {
+      "steps": 15938,
+      "training_seconds": 300.0240049090062,
+      "psnr": 25.474203212173197,
+      "ssim": 0.8907880597058982,
+      "seed": 2,
+      "bytes": 2240,
+      "sha256": "e7f39dde9a66e670699ca92458bde816a19c400b9e705fba4406d4e911bd6ddb"
+    }
+  ],
+  "floors": {
+    "psnr": 24.402644866026357,
+    "ssim": 0.8809025678273529
+  },
+  "status": "verified",
+  "records": [
+    "params"
+  ],
+  "elapsed": 919.9601141789753
+}

@@ -1,0 +1,20 @@
+{
+  "parent": 33,
+  "label": "Ten wide input",
+  "hypothesis": "Reducing the first layer to ten units while retaining the thirteen-unit middle layer and half precision can lower parameter count while preserving both quality floors in two seeds.",
+  "config": {
+    "widths": [
+      10,
+      13,
+      9
+    ],
+    "activation": "abs",
+    "omega": 1,
+    "bands": 3,
+    "bits": 16,
+    "lr": 0.002,
+    "batch": 4096,
+    "loss": "mse",
+    "decay": false
+  }
+}
