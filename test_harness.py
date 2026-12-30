@@ -79,6 +79,13 @@ class Tests(unittest.TestCase):
         self.assertEqual(data["final"]["bytes"], 2098)
         self.assertEqual(data["final"]["sample"]["bytes"], 2094)
         self.assertEqual(data["compact"]["id"], 23)
+        progress = data["progress"]
+        self.assertEqual(len(progress), 49)
+        records = [r for r in progress if r["record"]]
+        self.assertEqual(len(records), 15)
+        self.assertEqual(records[-1]["id"], data["final"]["id"])
+        self.assertFalse(progress[23]["record"])
+        self.assertEqual(progress[46]["status"], "quality")
         self.assertNotIn("setInterval", html)
 
     def test_cli_protocol(self):

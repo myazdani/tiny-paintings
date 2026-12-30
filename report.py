@@ -245,6 +245,16 @@ def write_report(root, out, rows, frames, order):
     data = dict(
         benchmark=read(root / "benchmark.json"),
         trials=len(rows) - 1,
+        progress=[
+            dict(
+                id=r["id"],
+                label=r.get("label", "Failed trial"),
+                params=r.get("params"),
+                status=r["status"],
+                record="params" in r["records"],
+            )
+            for r in rows
+        ],
         seconds=sum(r["elapsed"] for r in rows),
         fits=sum(len(r.get("seeds", [])) for r in rows),
         floors=initial["floors"],

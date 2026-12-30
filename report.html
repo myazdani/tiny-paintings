@@ -49,6 +49,17 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 td,th{padding:10px 0;border-bottom:1px solid var(--rule);text-align:right}
 th:first-child,td:first-child{text-align:left}
 #method p{max-width:68ch}
+#history{border-top:1px solid var(--rule);margin-top:26px;padding-top:14px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;margin:16px 0}
+.legend span:before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--blue)}
+.legend .miss:before{background:none;border:2px solid #b64a1e}
+.legend .other:before{background:#777972}
+#failed-key:before{background:#b51b24}
+#progress{display:block;width:100%;height:clamp(270px,32vw,380px);cursor:crosshair;touch-action:pan-y;font-size:13px;fill:var(--muted)}
+#progress:focus-visible{outline:2px solid var(--blue)}
+.trial-picker{max-width:700px;margin:14px auto 0}
+.trial-picker button{min-width:44px}
+#trial-detail{text-align:center;color:var(--blue);font-weight:600;overflow-wrap:anywhere}
 @media(max-width:820px){
 .grid{grid-template-columns:1fr;gap:26px}
 .hero{grid-template-areas:"intro" "picture" "controls"}
@@ -108,6 +119,19 @@ button{padding:10px 6px;font-size:13px}.stats{grid-template-columns:1fr}
 <p id="evidence"></p>
 </div>
 </div>
+<figure id="history">
+<h3>Parameter progress</h3>
+<p id="trajectory"></p>
+<div class="legend"><span>Record</span><span class="miss">Below quality floor</span><span class="other">Other</span><span id="failed-key">Failed</span></div>
+<small>Parameters</small>
+<svg id="progress" role="slider" tabindex="0" aria-label="Inspect parameter count by trial" aria-valuemin="0" aria-describedby="instructions" text-anchor="middle"></svg>
+<div class="row trial-picker">
+<button id="earlier" aria-label="Previous trial">←</button>
+<output id="trial-detail"></output>
+<button id="later" aria-label="Next trial">→</button>
+</div>
+<figcaption id="instructions">Hover, tap or use the arrow keys to inspect a trial.</figcaption>
+</figure>
 </section>
 </main>
 <script id="data" type="application/json">__DATA__</script>
@@ -195,5 +219,83 @@ for (const [label,s] of [["Minimum",floors],["Initial",initial.sample],["Kept",f
   el("scores").insertRow().innerHTML = "<td>"+label+"</td><td>"+s.psnr.toFixed(3)+"</td><td>"+s.ssim.toFixed(5)+"</td>";
 }
 el("evidence").textContent = "Trial "+final.id+" passed on "+final.passes+" of 3 seeds. "+(initial.status==="reference-only" ? "The initial model had just one passing seed, so its size serves only as a reference." : "The initial model passed on "+initial.passes+" of 3 seeds.");
+
+const trials = data.progress;
+const records = trials.filter(t => t.record);
+const chart = el("progress");
+const last = trials.length - 1;
+let selected = final.id;
+el("trajectory").textContent = last
+  ? "The record went from " + fmt(initial.params) + " to " + fmt(final.params) + " parameters across " + last + " challengers. The line tracks each of the " + (records.length - 1) + " improvements."
+  : "The initial fit sets the reference for future trials.";
+el("failed-key").hidden = !trials.some(t => t.status === "failed");
+chart.setAttribute("aria-valuemax", last);
+el("earlier").onclick = () => inspectTrial(selected-1);
+el("later").onclick = () => inspectTrial(selected+1);
+
+function inspectTrial(index) {
+  selected = Math.max(0, Math.min(last, index));
+  el("earlier").disabled = selected === 0;
+  el("later").disabled = selected === last;
+  const t = trials[selected];
+  const outcome = t.id === 0 ? "Initial model" : t.record ? "New record" :
+    t.status === "quality" ? "Below quality floor" : t.status === "failed" ? "Failed" :
+    t.id === compact.id ? "Byte leader" : "No parameter record";
+  const detail = "Trial " + t.id + " · " + t.label + " · " +
+    (t.params == null ? "" : fmt(t.params) + " parameters · ") + outcome;
+  el("trial-detail").textContent = detail;
+  chart.setAttribute("aria-valuenow", selected);
+  chart.setAttribute("aria-valuetext", detail);
+  const point = el("trial-" + selected);
+  el("cursor").setAttribute("transform", "translate(" + point.getAttribute("cx") + " 0)");
+  el("ring").setAttribute("cy", point.getAttribute("cy"));
+}
+
+function drawProgress() {
+  const width = chart.clientWidth;
+  const left = 54, right = width - 15, bottom = chart.clientHeight - 46;
+  const peak = trials.reduce((m,t) => Math.max(m, t.params || 0), 1);
+  const unit = 10 ** Math.floor(Math.log10(peak / 4));
+  const tick = Math.max(1, [1, 2, 2.5, 5, 10].find(k => k*unit*4 >= peak) * unit);
+  const x = id => left + (right-left) * id / Math.max(1,last);
+  const y = value => bottom - (bottom-16) * value / (4*tick);
+  let marks = "";
+  for (let i = 0; i <= 4; i++) {
+    const h = y(i*tick);
+    marks += `<path d="M${left} ${h}H${right}" stroke="#cccac0"/>
+      <text x="${left-10}" y="${h+4}" text-anchor="end">${fmt(i*tick)}</text>`;
+  }
+  const stride = Math.max(1, Math.ceil(last / Math.max(1, Math.floor((right-left)/60))));
+  for (let id = 0; id <= last; id += stride) {
+    marks += `<text x="${x(id)}" y="${bottom+20}">${id}</text>`;
+  }
+  const line = records.map(t => `H${x(t.id)}V${y(t.params)}`).join("");
+  marks += `<text x="${(left+right)/2}" y="${bottom+42}">Trial</text>
+    <path d="M${left} ${y(initial.params)}${line}H${right}" fill="none" stroke="#154991" stroke-width="2"/>`;
+  for (const t of trials) {
+    const color = t.record ? "#154991" : t.status === "quality" ? "#b64a1e" :
+      t.status === "failed" ? "#b51b24" : "#777972";
+    marks += `<circle id="trial-${t.id}" cx="${x(t.id)}" cy="${y(t.params)}"
+      r="${t.record ? 4 : 3}" stroke="${color}" stroke-width="1.5"
+      fill="${t.status === "quality" ? "#f8f6ee" : color}"/>`;
+  }
+  chart.innerHTML = marks + `<g id="cursor" fill="none" stroke="#20221f">
+    <path d="M0 16V${bottom}" stroke-dasharray="3 4"/><circle id="ring" r="8" stroke-width="2"/></g>`;
+  inspectTrial(selected);
+  chart.onpointerdown = chart.onpointermove = event => {
+    if (event.pointerType === "touch" && event.type === "pointermove" && !event.buttons) return;
+    const offset = event.clientX - chart.getBoundingClientRect().left - left;
+    inspectTrial(Math.round(last * offset / (right-left)));
+  };
+}
+chart.onkeydown = event => {
+  const keys = {ArrowLeft:selected-1, ArrowDown:selected-1, ArrowRight:selected+1,
+    ArrowUp:selected+1, Home:0, End:last};
+  if (Object.hasOwn(keys,event.key)) {
+    event.preventDefault();
+    inspectTrial(keys[event.key]);
+  }
+};
+new ResizeObserver(drawProgress).observe(chart);
 </script>
 </html>
